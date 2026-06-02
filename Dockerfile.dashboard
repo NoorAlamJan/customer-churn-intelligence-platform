@@ -1,0 +1,15 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+RUN pip install --no-cache-dir streamlit plotly pandas numpy joblib \
+    xgboost lightgbm scikit-learn shap
+
+COPY pipeline/ pipeline/
+COPY dashboard/ dashboard/
+COPY models/ models/
+COPY data/ data/
+COPY monitoring/ monitoring/
+
+EXPOSE 8501
+CMD ["streamlit", "run", "dashboard/streamlit_app.py",
+     "--server.port=8501", "--server.address=0.0.0.0"]
